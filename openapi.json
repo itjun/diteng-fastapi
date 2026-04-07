@@ -1,0 +1,186 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "系统状态服务",
+    "description": "系统状态监控服务，提供 CPU、内存、磁盘、网络等实时状态信息",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/services/sysstat": {
+      "get": {
+        "tags": ["系统状态"],
+        "summary": "获取系统状态",
+        "description": "返回系统状态信息，包括 CPU、内存、磁盘、网络等",
+        "operationId": "get_system_status",
+        "responses": {
+          "200": {
+            "description": "系统状态信息",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CpuInfo": {
+        "type": "object",
+        "properties": {
+          "usage_percent": {
+            "type": "number",
+            "description": "CPU 使用率 (%)",
+            "example": 25.5
+          }
+        }
+      },
+      "LoadAvg": {
+        "type": "object",
+        "properties": {
+          "load_1min": {
+            "type": "number",
+            "description": "1分钟负载",
+            "example": 1.25
+          },
+          "load_5min": {
+            "type": "number",
+            "description": "5分钟负载",
+            "example": 1.10
+          },
+          "load_15min": {
+            "type": "number",
+            "description": "15分钟负载",
+            "example": 0.95
+          }
+        }
+      },
+      "MemoryInfo": {
+        "type": "object",
+        "properties": {
+          "total_gb": {
+            "type": "number",
+            "description": "总内存 (GB)",
+            "example": 31.91
+          },
+          "used_gb": {
+            "type": "number",
+            "description": "已使用内存 (GB)",
+            "example": 12.34
+          },
+          "available_gb": {
+            "type": "number",
+            "description": "可用内存 (GB)",
+            "example": 19.57
+          },
+          "usage_percent": {
+            "type": "number",
+            "description": "内存使用率 (%)",
+            "example": 38.7
+          }
+        }
+      },
+      "DiskInfo": {
+        "type": "object",
+        "properties": {
+          "total_gb": {
+            "type": "number",
+            "description": "总磁盘空间 (GB)",
+            "example": 476.94
+          },
+          "used_gb": {
+            "type": "number",
+            "description": "已使用磁盘空间 (GB)",
+            "example": 156.78
+          },
+          "available_gb": {
+            "type": "number",
+            "description": "可用磁盘空间 (GB)",
+            "example": 320.16
+          },
+          "usage_percent": {
+            "type": "number",
+            "description": "磁盘使用率 (%)",
+            "example": 32.87
+          }
+        }
+      },
+      "DiskIo": {
+        "type": "object",
+        "properties": {
+          "read_bytes_per_sec": {
+            "type": "number",
+            "description": "磁盘读取速度 (MB/s)",
+            "example": 12.34
+          },
+          "write_bytes_per_sec": {
+            "type": "number",
+            "description": "磁盘写入速度 (MB/s)",
+            "example": 5.67
+          }
+        }
+      },
+      "NetworkStatus": {
+        "type": "object",
+        "properties": {
+          "interface": {
+            "type": "string",
+            "description": "网卡名称",
+            "example": "eth0"
+          },
+          "bytes_sent": {
+            "type": "integer",
+            "description": "发送字节数",
+            "example": 1234567890
+          },
+          "bytes_recv": {
+            "type": "integer",
+            "description": "接收字节数",
+            "example": 9876543210
+          }
+        }
+      },
+      "SystemStatus": {
+        "type": "object",
+        "properties": {
+          "cpu": {
+            "$ref": "#/components/schemas/CpuInfo"
+          },
+          "load_avg": {
+            "$ref": "#/components/schemas/LoadAvg"
+          },
+          "memory": {
+            "$ref": "#/components/schemas/MemoryInfo"
+          },
+          "disk": {
+            "$ref": "#/components/schemas/DiskInfo"
+          },
+          "disk_io": {
+            "$ref": "#/components/schemas/DiskIo"
+          },
+          "network": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NetworkStatus"
+            },
+            "description": "网络接口状态列表"
+          },
+          "inner_ip": {
+            "type": "string",
+            "description": "内网 IP 地址",
+            "example": "192.168.1.100"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "数据采集时间 (ISO 格式)",
+            "example": "2026-04-06T12:30:45.123456"
+          }
+        }
+      }
+    }
+  }
+}
